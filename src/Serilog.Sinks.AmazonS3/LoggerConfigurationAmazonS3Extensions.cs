@@ -166,16 +166,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -291,16 +290,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -414,16 +412,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -523,16 +520,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -661,16 +657,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -792,16 +787,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -921,16 +915,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -1036,16 +1029,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -1159,16 +1151,15 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 
     /// <summary>Write log events to the specified file.</summary>
@@ -1268,15 +1259,14 @@ public static class LoggerConfigurationAmazonS3Extensions
 
         var amazonS3Sink = new AmazonS3Sink(options);
 
-        var batchingOptions = new PeriodicBatchingSinkOptions
+        var batchingOptions = new BatchingOptions
         {
             BatchSizeLimit = batchSizeLimit ?? DefaultBatchSizeLimit,
-            Period = (TimeSpan)batchingPeriod,
+            BufferingTimeLimit = (TimeSpan)batchingPeriod,
             EagerlyEmitFirstEvent = eagerlyEmitFirstEvent ?? DefaultEagerlyEmitFirstEvent,
             QueueLimit = queueSizeLimit ?? DefaultQueueSizeLimit
         };
 
-        var batchingSink = new PeriodicBatchingSink(amazonS3Sink, batchingOptions);
-        return sinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel, levelSwitch);
+        return sinkConfiguration.Sink(amazonS3Sink, batchingOptions, restrictedToMinimumLevel, levelSwitch);
     }
 }

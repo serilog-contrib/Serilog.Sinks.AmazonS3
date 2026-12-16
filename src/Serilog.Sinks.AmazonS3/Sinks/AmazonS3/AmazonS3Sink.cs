@@ -9,8 +9,6 @@
 
 namespace Serilog.Sinks.AmazonS3;
 
-using IBatchedLogEventSink = PeriodicBatching.IBatchedLogEventSink;
-
 /// <summary>
 /// This class is the main class and contains all logic for the AmazonS3 sink.
 /// Amazon S3 objects cannot be appended to, so the batches of a rolling interval are collected in a local file next to
@@ -96,7 +94,7 @@ public class AmazonS3Sink : IBatchedLogEventSink, IDisposable
     /// </summary>
     /// <param name="batch">The batch of events to emit.</param>
     /// <returns>A <see cref="Task"/> returning any asynchronous operation.</returns>
-    public async Task EmitBatchAsync(IEnumerable<LogEvent> batch)
+    public async Task EmitBatchAsync(IReadOnlyCollection<LogEvent> batch)
     {
         var now = this.GetNow();
 

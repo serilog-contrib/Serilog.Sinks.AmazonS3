@@ -16,5 +16,4 @@ global using Serilog.Events;
 global using Serilog.Formatting;
 global using Serilog.Formatting.Display;
 global using Serilog.Sinks.AmazonS3;
-global using Serilog.Sinks.PeriodicBatching;
 #pragma warning restore IDE0065 // Die using-Anweisung wurde falsch platziert.

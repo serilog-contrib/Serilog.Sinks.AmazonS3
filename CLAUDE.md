@@ -3,9 +3,9 @@
 ## What this is
 
 Serilog.Sinks.AmazonS3 is a Serilog sink that buffers log events, writes them into a local file and
-uploads that file to an Amazon S3 bucket. The batching itself is not implemented here, it comes from
-the NuGet package [Serilog.Sinks.PeriodicBatching](https://www.nuget.org/packages/Serilog.Sinks.PeriodicBatching/),
-and the rolling file name logic is a modified copy of
+uploads that file to an Amazon S3 bucket. The batching itself is not implemented here, it is the
+batching built into Serilog (`IBatchedLogEventSink` and `BatchingOptions`), and the rolling file name
+logic is a modified copy of
 [Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file). The repository **is** published
 as the NuGet package `Serilog.Sinks.AmazonS3`: `GeneratePackageOnBuild` is on and
 `BuildAndPushPackage.bat` pushes the result to nuget.org.
@@ -21,7 +21,7 @@ Layout inside `src/Serilog.Sinks.AmazonS3`:
   `LoggerSinkConfiguration`. They differ in three dimensions: `RegionEndpoint` vs `serviceUrl` vs a
   ready made `AmazonS3Client`, with or without credentials, and `outputTemplate` plus
   `formatProvider` vs a ready made `ITextFormatter`. Every overload does its own argument checking,
-  builds an `AmazonS3Options`, wraps the sink in a `PeriodicBatchingSink` and returns
+  builds an `AmazonS3Options` and passes the sink with its `BatchingOptions` to
   `sinkConfiguration.Sink(...)`. New parameters therefore have to be added ten times, that
   repetition is the price of the overload matrix.
 - `Sinks/AmazonS3/AmazonS3Sink.cs`: the sink itself, an `IBatchedLogEventSink`.
@@ -145,8 +145,8 @@ Do not silently "clean up" these, they are existing behaviour:
 - **Every exception inside the sink is swallowed.** `TryUploadFile` and `UploadCompletedFiles` catch
   every upload error and write it to Serilog's `SelfLog`, the local file stays and is uploaded at
   the next try. What goes wrong before the batch is in the local file escapes `EmitBatchAsync`,
-  `PeriodicBatchingSink` writes it to `SelfLog` and emits the batch again. Nothing after the append
-  may throw, the batch would end up in the file twice. All of this is invisible unless
+  the `BatchingSink` of Serilog writes it to `SelfLog` and emits the batch again. Nothing after the
+  append may throw, the batch would end up in the file twice. All of this is invisible unless
   `SelfLog.Enable(...)` is called, which is exactly what `ClassInitialize` in `AmazonS3BasicTests`
   does.
 - **One object per rolling interval, uploaded once the interval is over.** S3 objects cannot be
