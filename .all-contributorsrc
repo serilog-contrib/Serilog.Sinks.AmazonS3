@@ -141,6 +141,26 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "jawand",
+      "name": "Jawand Singh",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34437706?v=4",
+      "profile": "https://github.com/jawand",
+      "contributions": [
+        "code",
+        "doc",
+        "test"
+      ]
+    },
+    {
+      "login": "KindOfANiceGuy",
+      "name": "Christopher Yashko",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40190257?v=4",
+      "profile": "https://github.com/KindOfANiceGuy",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
@@ -148,5 +168,6 @@
   "projectOwner": "serilog-contrib",
   "repoType": "github",
   "repoHost": "https://github.com",
-  "skipCi": true
+  "skipCi": true,
+  "commitConvention": "angular"
 }
